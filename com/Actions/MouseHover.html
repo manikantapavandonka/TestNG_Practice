@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Hover Practice</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        #mouseHover {
+            background-color: blue;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            color: green;
+            font-size: 20px;
+        }
+
+        #mouseHover:hover + #message {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Selenium Actions Class Practice</h1>
+
+    <h2>Mouse Hover Example</h2>
+
+    <button id="mouseHover">Move Mouse Here</button>
+
+    <p id="message">Mouse Hover Successfully Completed!</p>
+    
+    <br><br>
+    
+    <h2>Right Click Practice</h2>
+
+<button id="rightClickBtn" oncontextmenu="showMessage(event)">
+    Right Click Me
+</button>
+
+<p id="rightClickResult"></p>
+
+<script>
+function showMessage(event) {
+    event.preventDefault();
+    document.getElementById("rightClickResult").innerText =
+        "Right Click Successful";
+}
+</script>
+
+<br><br>
+
+<h2>Double Click Practice</h2>
+
+<button id="doubleClickBtn" ondblclick="showDoubleMessage()">
+    Double Click Me
+</button>
+
+<p id="doubleClickResult"></p>
+
+<script>
+function showDoubleMessage() {
+    document.getElementById("doubleClickResult").innerText =
+        "Double Click Successful";
+}
+</script>
+
+<br><br>
+
+<h2>Drag and Drop Practice</h2>
+
+<div id="source" draggable="true"
+     style="width:120px; padding:20px; background:lightblue;">
+    Drag Me
+</div>
+
+<br>
+
+<div id="target"
+     style="width:200px; height:100px; background:lightgreen;">
+    Drop Here
+</div>
+
+<p id="dropResult"></p>
+
+<script>
+const source = document.getElementById("source");
+const target = document.getElementById("target");
+
+source.addEventListener("dragstart", function(event) {
+    event.dataTransfer.setData("text", "Drag Me");
+});
+
+target.addEventListener("dragover", function(event) {
+    event.preventDefault();
+});
+
+target.addEventListener("drop", function(event) {
+    event.preventDefault();
+    document.getElementById("dropResult").innerText =
+        "Element Dropped Successfully";
+});
+</script>
+
+<br><br>
+
+<h2>Click and Hold Practice</h2>
+
+<button id="holdBtn"
+        onmousedown="showMessage()"
+        onmouseup="releaseMessage()">
+    Click and Hold
+</button>
+
+<p id="holdResult"></p>
+
+<script>
+function showMessage() {
+    document.getElementById("holdResult").innerText =
+        "Button Clicked and Holding";
+}
+
+function releaseMessage() {
+    document.getElementById("holdResult").innerText =
+        "Button Released Successfully";
+}
+
+
+</script>
+<br><br>
+<h2>Keyboard Actions Practice</h2>
+
+<input type="text" id="keyboardInput"
+       placeholder="Enter text here">
+
+<p id="keyboardResult"></p>
+
+<br><br>
+
+<h2>Copy and Paste Practice</h2>
+
+<input type="text" id="copyInput" value="Selenium Automation">
+
+<br><br>
+
+<input type="text" id="pasteInput" placeholder="Paste here">
+
+</body>
+</html>
